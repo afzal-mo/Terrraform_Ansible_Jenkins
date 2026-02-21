@@ -1,0 +1,58 @@
+# Terraform
+*.tfstate
+*.tfstate.*
+terraform.tfstate
+terraform.tfstate.backup
+.tfplan
+tfplan
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+.terraform/
+**/.terraform/*
+
+# Sensitive keys
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.p12
+
+# Provider plugins / caches
+.terraform/plugins/
+.terraform.lock.hcl            # keep if you want to track provider versions; uncomment to include in repo
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.suo
+*.user
+*.userprefs
+*.iml
+
+# Logs, temp, backups
+*.log
+*.tmp
+*.bak
+*~
+*.swp
+
+# Archives / build artifacts
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Jenkins artifacts/backups
+jenkins-backup*.tar.gz
+jenkins-backup*.zip
+
+# Other
+.kube/
+node_modules/
