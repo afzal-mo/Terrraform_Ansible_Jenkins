@@ -195,26 +195,17 @@ resource "aws_security_group" "ansible_sg" {
     protocol        = "tcp"
     security_groups = [aws_security_group.jenkins_sg.id]
   }
-
+  tags = {
+    Name        = "Ansible_Controller_SG"
+    Project     = "DevOps_Project"
+    Environment = "Training"
+    Managed_by  = "Terraform"
+  }
   egress {
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
-  }
-}
-
-
-resource "aws_security_group" "jenserver_sg_prvt" {
-  name        = "jenserver_sg_prvt"
-  description = "Security group for Jenkins Server Private Subnet allowing SSH access from Public Subnet"
-  vpc_id      = aws_vpc.main_vpc.id
-
-  tags = {
-    Name        = "Ansible_SG"
-    Project     = "DevOps_Project"
-    Environment = "Training"
-    Managed_by  = "Terraform"
   }
 }
 
@@ -292,8 +283,9 @@ resource "aws_instance" "ansible_controller" {
   key_name               = aws_key_pair.generated_key.key_name
 
   user_data = templatefile("${path.module}/ansible_ssh.tftpl", {
-    public_key = tls_private_key.ansible_key.public_key_openssh
-  })
+  public_key  = tls_private_key.ansible_key.public_key_openssh
+  private_key = tls_private_key.ansible_key.private_key_pem
+})
 
   tags = {
     Name        = "Ansible_Controller"
@@ -309,10 +301,6 @@ resource "aws_instance" "managed_node" {
   subnet_id              = aws_subnet.private_subnet.id
   vpc_security_group_ids = [aws_security_group.managed_sg.id]
   key_name               = aws_key_pair.generated_key.key_name
-
-  user_data = templatefile("${path.module}/ansible_ssh.tftpl", {
-    public_key = tls_private_key.ansible_key.public_key_openssh
-  })
 
   tags = {
     Name        = "Managed_Node"
